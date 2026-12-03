@@ -1,6 +1,6 @@
 # Security Policy
 
-AZ-400 Study Notes v2 is a static site of hand-built HTML, CSS and JavaScript, published to GitHub Pages. It has no accounts, no sign-in, no forms and no search. The only thing it stores is your light or dark theme choice, kept in your own browser's local storage. Diagrams are drawn by [Mermaid](https://mermaid.js.org/), loaded from the jsDelivr CDN at a pinned version with a Subresource Integrity hash, and analytics are cookieless, through [Umami](https://umami.is/). The attack surface is small, but security reports are still welcome, and I'd rather hear about a problem privately before it's public.
+AZ-400 Study Notes v2 is a static site of hand-built HTML, CSS and JavaScript, published to GitHub Pages. It has no accounts, no sign-in, no forms and no search. The only thing it stores is your light or dark theme choice, kept in your own browser's local storage. It sends nothing you type, because there's nowhere to type: the only outside requests are for [Mermaid](https://mermaid.js.org/), which draws the diagrams and loads from the jsDelivr CDN at a pinned version with a Subresource Integrity hash, and for cookieless analytics through [Umami](https://umami.is/). The attack surface is small, but security reports are still welcome, and I'd rather hear about a problem privately before it's public.
 
 ---
 
@@ -41,10 +41,10 @@ If you can't use GitHub, send me a private message on [LinkedIn](https://www.lin
 - **A vulnerability in Mermaid, Umami or another dependency itself.** Report it to that project. If this repo uses an affected version, let me know as well.
 - **HTTP response headers set by GitHub Pages.** The repo can't change them.
 - **Automated scanner output** with no demonstrated impact on this site.
-- **An insecure pattern in the notes**, such as a YAML sample that keeps a secret in a plain pipeline variable, or a service connection that uses a client secret where workload identity federation would be safer. That's a content issue, so it's welcome as a public issue: see the [contributing guide](CONTRIBUTING.md).
+- **An insecure pattern in the notes**, such as a YAML sample that keeps a secret in a plain pipeline variable, or a service connection that uses a client secret where workload identity federation would be safer. That's a content issue, so it's welcome as a public issue: see the [contributing guide](https://github.com/marcogrimaldi29/az-400-study-notes-v2/blob/main/.github/CONTRIBUTING.md).
 
 ## ⏱️ What to Expect
 
 I maintain this repo on my own, so responses are best effort. I'll confirm I've received your report, keep you posted in the private report while I look into it, and let you know when it's fixed. If you'd like to be credited, say so and I'll credit you in the security advisory or the fix.
 
-Dependabot alerts and security updates are turned on for this repo. This site has no package manifest, though: Mermaid loads from a CDN and the workflow's actions are pinned to commit SHAs, and Dependabot doesn't raise alerts for either, so a heads-up about a known vulnerability in one of them is welcome.
+Dependabot version updates are turned on for the GitHub Actions in the workflow, so a newer release of an action arrives as a weekly update. This site has no package manifest, though, and Mermaid loads from a CDN and is upgraded by hand, so a heads-up about a known vulnerability in Mermaid or one of the actions is welcome.

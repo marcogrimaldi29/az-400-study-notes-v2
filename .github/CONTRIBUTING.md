@@ -3,7 +3,7 @@
 Thanks for helping keep these notes accurate. They cover **Microsoft Exam AZ-400: Designing and Implementing Microsoft DevOps Solutions**, which spans both Azure DevOps and GitHub. Both platforms ship changes every few weeks, so a feature can be renamed, retired or replaced between one revision of the study guide and the next, the way classic release gates gave way to environment checks. Reports from people studying with the notes are the best way for me to catch that.
 
 > [!IMPORTANT]
-> **This repo takes issues, not pull requests.** Pull requests are turned off: I write every change myself and check it against the official documentation, so the notes keep one voice and stay consistent from page to page. If you know exactly how something should read, put your proposed wording in the issue. It's just as useful.
+> **This repo takes issues, not pull requests.** Pull requests are open to collaborators only: I write every change myself and check it against the official documentation, so the notes keep one voice and stay consistent from page to page. If you know exactly how something should read, put your proposed wording in the issue. It's just as useful.
 
 ---
 
@@ -23,7 +23,7 @@ Every report fits one of the four types in the issue template:
 
 | Type | What it covers | For example |
 | --- | --- | --- |
-| 🐞 **Site bug** | Something doesn't work, such as a link, a diagram, the navigation menu or the theme toggle | A Mermaid diagram doesn't redraw after switching to dark mode, the Domain 3 dropdown won't open, or a link returns 404 |
+| 🐞 **Site bug** | Something doesn't work, such as a link, a diagram, the navigation menu, the theme toggle or accessibility | A Mermaid diagram doesn't redraw after switching to dark mode, the Domain 3 dropdown won't open, a link returns 404, or a control can't be reached with the keyboard |
 | ✏️ **Content issue** | Something in the notes is wrong, unclear or missing | A YAML sample uses a keyword Azure Pipelines doesn't accept, a side-by-side comparison pairs an Azure Pipelines feature with the wrong GitHub Actions one, or a rapid-recap table contradicts the text above it |
 | 🕰️ **Outdated content** | A product, a feature or the exam itself has changed since the page was written | A feature has been renamed or retired, the study guide shows a later "Skills measured as of" date than July 27, 2026, a domain's exam weighting has changed, or Microsoft moves AZ-400's retirement date (currently February 1, 2027) |
 | 📱 **Device issue** | The problem only appears on a certain device, browser or screen size, or in print | A side-by-side YAML comparison overflows on a phone in portrait, the Domain 3 dropdown won't close on a tablet, or a diagram is cut off when you print a page |
@@ -51,7 +51,8 @@ Every report fits one of the four types in the issue template:
 - **The text as the notes have it**, quoted, so I can find it even if the page has changed since
 - **An official source** for any content change: Microsoft Learn for Azure DevOps and Azure, GitHub Docs for GitHub. A report without one may take longer, because every change is checked against the documentation before it goes in
 - **For site bugs and device issues:** the steps to reproduce it, what you expected and what happened instead, your device, operating system, browser, theme and view (portrait, landscape or print), and a screenshot if it shows the problem
-- **Your proposed wording**, if you have it. With pull requests turned off, this is the closest thing to suggesting an edit directly. I may adapt it to fit the page
+- **For an accessibility barrier:** any assistive technology you use, too. The [accessibility statement](https://github.com/marcogrimaldi29/az-400-study-notes-v2/blob/main/.github/ACCESSIBILITY.md) lists what helps most
+- **Your proposed wording**, if you have it. With pull requests limited to collaborators, this is the closest thing to suggesting an edit directly. I may adapt it to fit the page
 
 ## 🚫 Out of Scope
 
@@ -63,7 +64,7 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
 - **Anything private.** Issues are public, so leave out personal access tokens, secrets from pipeline logs, service connection details, organization URLs, subscription and tenant IDs, and customer details, including in screenshots.
 - **Unofficial sources.** Exam dumps, third-party practice tests and AI chat answers aren't accepted as the source for a content change.
 - **Promotion.** Links to courses, products or services, affiliate links and paid placements won't be added.
-- **Security vulnerabilities.** Please [report these privately](https://github.com/marcogrimaldi29/az-400-study-notes-v2/security/advisories/new), as described in the [security policy](SECURITY.md), not in a public issue.
+- **Security vulnerabilities.** Please [report these privately](https://github.com/marcogrimaldi29/az-400-study-notes-v2/security/advisories/new), as described in the [security policy](https://github.com/marcogrimaldi29/az-400-study-notes-v2/blob/main/.github/SECURITY.md), not in a public issue.
 
 ## 🔄 What Happens Next
 
@@ -75,11 +76,11 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
 
 ## 🤝 Code of Conduct
 
-By opening, commenting on or reacting to issues here, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Comments that are abusive, spam or share live exam content may be hidden, edited or locked.
+By opening, commenting on or reacting to issues here, you agree to follow the [Code of Conduct](https://github.com/marcogrimaldi29/az-400-study-notes-v2/blob/main/.github/CODE_OF_CONDUCT.md). Comments that are abusive, spam or share live exam content may be hidden, edited or locked.
 
 ## 🔒 Security
 
-Found a security problem with the site or this repo? Please don't report it in a public issue. Use [Report a vulnerability](https://github.com/marcogrimaldi29/az-400-study-notes-v2/security/advisories/new) instead, so only you and I can see it. The [security policy](SECURITY.md) has the details.
+Found a security problem with the site or this repo? Please don't report it in a public issue. Use [Report a vulnerability](https://github.com/marcogrimaldi29/az-400-study-notes-v2/security/advisories/new) instead, so only you and I can see it. The [security policy](https://github.com/marcogrimaldi29/az-400-study-notes-v2/blob/main/.github/SECURITY.md) has the details.
 
 ---
 
