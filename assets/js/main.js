@@ -1,7 +1,8 @@
 /* =====================================================================
    AZ-400 Study Notes v2 — shared behaviour
    Injects header/footer, builds TOC, animates progress bars,
-   handles theme toggle, mobile nav, Mermaid rendering.
+   handles theme toggle, mobile nav, Mermaid rendering, and makes
+   sideways-scrolling blocks reachable by keyboard.
    ===================================================================== */
 (function () {
   "use strict";
@@ -87,8 +88,8 @@
       // Group is highlighted when the active page is the hub or any child.
       var inGroup = p.id === current || p.children.some(function (c) { return c.id === current; });
       return '<span class="nav-group">' +
-        '<button class="nav-group-btn' + (inGroup ? " active" : "") + '" type="button">' + p.label + "</button>" +
-        '<span class="nav-drop">' +
+        '<button class="nav-group-btn' + (inGroup ? " active" : "") + '" type="button" aria-expanded="false" aria-controls="nav-drop-' + p.id + '">' + p.label + "</button>" +
+        '<span class="nav-drop" id="nav-drop-' + p.id + '">' +
           navLink(p, current) +
           p.children.map(function (c) { return navLink(c, current, "sub"); }).join("") +
         "</span>" +
@@ -98,33 +99,92 @@
     var header = document.createElement("header");
     header.className = "site-header";
     header.innerHTML =
-      '<button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>' +
+      '<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="top-nav"><span aria-hidden="true">☰</span></button>' +
       '<a class="brand" href="' + pageHref("") + '">' +
-        '<img src="' + ROOT + 'assets/images/site-mark-no-bg.png" alt="logo">' +
+        '<img src="' + ROOT + 'assets/images/site-mark-no-bg.png" alt="">' +
         '<span><span class="brand-full">AZ-400 </span>Study Notes</span>' +
       "</a>" +
-      '<nav class="top-nav" id="top-nav">' + nav + "</nav>" +
+      '<nav class="top-nav" id="top-nav" aria-label="Main">' + nav + "</nav>" +
       '<div class="header-tools">' +
-        '<a class="ghub-link" href="' + REPO_URL + '/" target="_blank" rel="noopener" title="Star on GitHub">★ <span>on</span> ' + GITHUB_ICON + '</a>' +
+        '<a class="ghub-link" href="' + REPO_URL + '/" target="_blank" rel="noopener" title="Star on GitHub">' +
+          '<span aria-hidden="true">★ <span>on</span></span> ' + GITHUB_ICON +
+          '<span class="visually-hidden">Star on GitHub</span>' +
+        "</a>" +
       "</div>";
     document.body.insertBefore(header, document.body.firstChild);
 
-    document.getElementById("nav-toggle").addEventListener("click", function () {
-      document.getElementById("top-nav").classList.toggle("open");
+    // Skip link: the first stop on every page, ahead of the header's links.
+    var main = document.querySelector("main");
+    if (main) {
+      if (!main.id) main.id = "main";
+      main.setAttribute("tabindex", "-1");
+      var skip = document.createElement("a");
+      skip.className = "skip-link";
+      skip.href = "#" + main.id;
+      skip.textContent = "Skip to content";
+      document.body.insertBefore(skip, document.body.firstChild);
+    }
+
+    // Mobile menu drawer (below 1,180 px): reports its state, and Esc closes it.
+    var toggle = document.getElementById("nav-toggle");
+    var topNav = document.getElementById("top-nav");
+    function setMenu(open) {
+      topNav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    toggle.addEventListener("click", function () {
+      setMenu(!topNav.classList.contains("open"));
     });
 
-    // Click/tap support for the dropdown (hover alone is unusable on touch).
+    // Domain 3 dropdown: opens on hover, focus or click. aria-expanded follows
+    // whether it's showing, and Esc dismisses it until the pointer or focus
+    // leaves (WCAG 1.4.13).
     var groups = header.querySelectorAll(".nav-group");
+    function sync(g) {
+      var shown = !g.classList.contains("dismissed") &&
+        (g.classList.contains("open") || g.matches(":hover") || g.contains(document.activeElement));
+      g.querySelector(".nav-group-btn").setAttribute("aria-expanded", shown ? "true" : "false");
+    }
     groups.forEach(function (g) {
-      g.querySelector(".nav-group-btn").addEventListener("click", function (e) {
+      var btn = g.querySelector(".nav-group-btn");
+      btn.addEventListener("click", function (e) {
         e.stopPropagation();
-        var wasOpen = g.classList.contains("open");
-        groups.forEach(function (o) { o.classList.remove("open"); });
+        var wasOpen = g.classList.contains("open") && !g.classList.contains("dismissed");
+        groups.forEach(function (o) { o.classList.remove("open", "dismissed"); sync(o); });
         if (!wasOpen) g.classList.add("open");
+        sync(g);
+      });
+      g.addEventListener("mouseenter", function () { sync(g); });
+      g.addEventListener("mouseleave", function () {
+        if (!g.contains(document.activeElement)) g.classList.remove("dismissed");
+        sync(g);
+      });
+      g.addEventListener("focusin", function () { sync(g); });
+      g.addEventListener("focusout", function (e) {
+        if (!g.contains(e.relatedTarget)) { g.classList.remove("open", "dismissed"); }
+        setTimeout(function () { sync(g); }, 0);
       });
     });
     document.addEventListener("click", function () {
-      groups.forEach(function (g) { g.classList.remove("open"); });
+      groups.forEach(function (g) { g.classList.remove("open"); sync(g); });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      groups.forEach(function (g) {
+        var btn = g.querySelector(".nav-group-btn");
+        if (btn.getAttribute("aria-expanded") === "true") {
+          g.classList.remove("open");
+          g.classList.add("dismissed");
+          if (g.contains(document.activeElement)) btn.focus();
+          sync(g);
+        }
+      });
+      if (topNav.classList.contains("open")) {
+        var inside = topNav.contains(document.activeElement);
+        setMenu(false);
+        if (inside) toggle.focus();
+      }
     });
   }
 
@@ -139,9 +199,9 @@
     var header = document.querySelector(".site-header");
     if (!header) return;
     var retired = Date.now() >= RETIREMENT_PAST_UTC;
-    var bar = document.createElement("div");
+    var bar = document.createElement("section");
     bar.className = "retire-banner";
-    bar.setAttribute("role", "note");
+    bar.setAttribute("aria-label", "Exam retirement notice");
     bar.innerHTML =
       '<span class="rb-icon" aria-hidden="true">📅</span>' +
       "<span>" +
@@ -184,7 +244,7 @@
           '<div class="issue-note">🐞 <strong>Spotted a mistake?</strong> Azure DevOps and GitHub change fast, so if something here is wrong or out of date, please <a href="' + REPO_URL + '/issues" target="_blank" rel="noopener">report an issue on GitHub</a>.</div>' +
         "</div>" +
         '<div class="footer-col">' +
-          "<h5>Skill Domains</h5>" +
+          '<h2 class="footer-title">Skill Domains</h2>' +
           '<a href="' + ROOT + 'domain-1-processes/">1 · Processes &amp; communications</a>' +
           '<a href="' + ROOT + 'domain-2-source-control/">2 · Source control strategy</a>' +
           '<a href="' + ROOT + 'domain-3-pipelines/">3 · Build &amp; release pipelines</a>' +
@@ -194,7 +254,7 @@
           '<a href="' + ROOT + 'resources/">Resources &amp; study plan</a>' +
         "</div>" +
         '<div class="footer-col">' +
-          "<h5>Official Resources</h5>" +
+          '<h2 class="footer-title">Official Resources</h2>' +
           '<a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-400" target="_blank" rel="noopener">AZ-400 Study Guide</a>' +
           '<a href="https://aka.ms/AZ400-PA" target="_blank" rel="noopener">Practice assessment</a>' +
           '<a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-401" target="_blank" rel="noopener">AZ-401 Study Guide (successor)</a>' +
@@ -216,7 +276,7 @@
     var tocNav = document.getElementById("toc-list");
     var content = document.querySelector(".content");
     if (!tocNav || !content) return;
-    var heads = content.querySelectorAll("h2, h3");
+    var heads = content.querySelectorAll("h2, h3:not(.card-title)");
     var ul = document.createElement("ul");
     heads.forEach(function (h) {
       if (!h.id) h.id = h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -298,7 +358,14 @@
       buttons.push(home);
     }
 
-    buttons.forEach(function (b) { document.body.appendChild(b); });
+    // The buttons share one labelled region, so they aren't stray content
+    // outside the page's landmarks.
+    var tools = document.createElement("div");
+    tools.className = "float-tools";
+    tools.setAttribute("role", "region");
+    tools.setAttribute("aria-label", "Page tools");
+    buttons.forEach(function (b) { tools.appendChild(b); });
+    document.body.appendChild(tools);
 
     window.addEventListener("scroll", function () {
       var show = window.scrollY > 600;
@@ -309,6 +376,37 @@
   // ---------- MERMAID ----------
   function mermaidTheme() {
     return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "neutral";
+  }
+  // Mermaid's dark theme falls below 4.5:1 in places: edge labels are #ccc on
+  // #585858 (4.43:1), and some git-graph branch names are light grey on a
+  // mid-tone branch colour (down to 2.5:1). A darker edge-label background, and
+  // black or white branch names (whichever contrasts more with each branch
+  // colour, git0–git7), keep every label at 4.5:1 or more.
+  function mermaidThemeVariables() {
+    if (mermaidTheme() !== "dark") return {};
+    return {
+      edgeLabelBackground: "#3a3f4b",
+      gitBranchLabel0: "#000000", gitBranchLabel1: "#ffffff",
+      gitBranchLabel2: "#000000", gitBranchLabel3: "#ffffff",
+      gitBranchLabel4: "#ffffff", gitBranchLabel5: "#ffffff",
+      gitBranchLabel6: "#000000", gitBranchLabel7: "#000000",
+      commitLabelColor: "#f0f0f0"
+    };
+  }
+  // Name each diagram after its caption, so a screen reader announces what the
+  // diagram shows (WCAG 1.1.1). Mermaid replaces the SVG on every theme switch.
+  var capCount = 0;
+  function labelDiagrams() {
+    document.querySelectorAll(".mermaid-wrap").forEach(function (wrap) {
+      var cap = wrap.querySelector(".mm-cap");
+      var svg = wrap.querySelector(".mermaid svg");
+      if (!cap || !svg) return;
+      if (!cap.id) cap.id = "diagram-caption-" + (++capCount);
+      wrap.setAttribute("role", "figure");
+      wrap.setAttribute("aria-labelledby", cap.id);
+      svg.setAttribute("aria-labelledby", cap.id);
+    });
+    observeScrollRegions();
   }
   // Each diagram's original source, kept as a detached DOM clone rather than an
   // HTML string. Restoring it re-attaches copies of the original nodes, so no
@@ -336,11 +434,14 @@
       });
     }
     window.mermaid.initialize({
-      startOnLoad: false, theme: mermaidTheme(), securityLevel: "strict",
+      startOnLoad: false, theme: mermaidTheme(), themeVariables: mermaidThemeVariables(), securityLevel: "strict",
       fontFamily: '"Segoe UI", system-ui, sans-serif',
       flowchart: { curve: "basis", useMaxWidth: true }
     });
-    try { window.mermaid.run({ nodes: nodes }); } catch (e) { console.warn("mermaid", e); }
+    try {
+      Promise.resolve(window.mermaid.run({ nodes: nodes }))
+        .then(labelDiagrams, function (e) { console.warn("mermaid", e); });
+    } catch (e) { console.warn("mermaid", e); }
     window.__mermaidReady = true;
   }
   // Pinned to an exact version with a Subresource Integrity hash: the browser
@@ -355,6 +456,75 @@
     s.crossOrigin = "anonymous";
     s.onload = function () { renderMermaid(false); };
     document.head.appendChild(s);
+  }
+
+  // ---------- SCROLL REGIONS ----------
+  // Wide tables, code blocks and diagrams scroll sideways on narrow screens.
+  // Without a tab stop, someone who can't use a mouse or touch has no way to
+  // scroll them (WCAG 2.1.1). Only containers that actually overflow become
+  // focusable, so wide screens get no extra tab stops, and each one is labelled
+  // as a region so a screen reader says what has received focus.
+  var SCROLL_SELECTOR = ".table-wrap, pre.code, .mermaid-wrap";
+  var scrollObserver = window.ResizeObserver ? new ResizeObserver(function (entries) {
+    entries.forEach(function (entry) { updateScrollRegion(entry.target); });
+  }) : null;
+
+  function scrollLabel(el) {
+    if (el.classList.contains("mermaid-wrap")) {
+      var cap = el.querySelector(".mm-cap");
+      return cap ? "Diagram: " + cap.textContent.trim() : "Diagram";
+    }
+    if (el.matches("pre")) {
+      var head = el.parentElement && el.parentElement.querySelector(".code-head");
+      return head ? "Code: " + head.textContent.replace(/\s+/g, " ").trim() : "Code";
+    }
+    var heading = "";
+    var hs = document.querySelectorAll("main h2, main h3");
+    for (var i = 0; i < hs.length; i++) {
+      if (!(hs[i].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
+      heading = hs[i].textContent.replace(/\s+/g, " ").trim();
+    }
+    return heading ? "Table: " + heading : "Table";
+  }
+
+  // Several tables or code blocks can sit under one heading, so number repeats
+  // ("Table: Key Vault (2)") to keep every region's name unique.
+  function uniqueLabel(el) {
+    var base = scrollLabel(el), name = base, n = 1;
+    var taken = {};
+    document.querySelectorAll("[data-scroll-region][aria-label]").forEach(function (o) {
+      if (o !== el) taken[o.getAttribute("aria-label")] = true;
+    });
+    while (taken[name]) name = base + " (" + (++n) + ")";
+    return name;
+  }
+
+  function updateScrollRegion(el) {
+    var scrolls = el.scrollWidth > el.clientWidth + 1;
+    var managed = el.hasAttribute("data-scroll-region");
+    if (scrolls && !managed && !el.hasAttribute("tabindex")) {
+      el.setAttribute("data-scroll-region", "");
+      el.tabIndex = 0;
+      // A diagram wrapper is already a named figure; it only needs the stop.
+      if (!el.classList.contains("mermaid-wrap")) {
+        el.setAttribute("role", "region");
+        el.setAttribute("aria-label", uniqueLabel(el));
+      }
+    } else if (!scrolls && managed) {
+      el.removeAttribute("data-scroll-region");
+      el.removeAttribute("tabindex");
+      if (!el.classList.contains("mermaid-wrap")) {
+        el.removeAttribute("role");
+        el.removeAttribute("aria-label");
+      }
+    }
+  }
+
+  function observeScrollRegions() {
+    document.querySelectorAll(SCROLL_SELECTOR).forEach(function (el) {
+      updateScrollRegion(el);
+      if (scrollObserver) scrollObserver.observe(el);
+    });
   }
 
   // ---------- UMAMI (cookieless analytics) ----------
@@ -383,5 +553,6 @@
     animateProgress();
     backToTop();
     loadMermaid();
+    observeScrollRegions();
   });
 })();

@@ -28,7 +28,7 @@
 <body data-page="yaml">
   <div class="layout" style="--accent:var(--d3)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><p class="toc-title" id="toc-title">On this page</p><nav id="toc-list" aria-labelledby="toc-title"></nav></aside>
 
     <main class="content">
       <div class="page-head">
@@ -62,7 +62,7 @@ flowchart TD
       <h3 id="hosted">Microsoft-hosted agents / GitHub-hosted runners</h3>
       <div class="table-wrap">
         <table class="tbl t-orange">
-          <thead><tr><th></th><th>Hosted</th><th>Self-hosted</th></tr></thead>
+          <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Hosted</th><th>Self-hosted</th></tr></thead>
           <tbody>
             <tr><td>Maintenance</td><td>None — fresh VM per job</td><td>You patch, update and monitor it</td></tr>
             <tr><td>State between runs</td><td><strong>None</strong> — clean image every time</td><td>Persists — caches, Docker layers, tool installs</td></tr>

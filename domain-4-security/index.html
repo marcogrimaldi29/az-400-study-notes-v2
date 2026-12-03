@@ -28,7 +28,7 @@
 <body data-page="security">
   <div class="layout" style="--accent:var(--d4)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><p class="toc-title" id="toc-title">On this page</p><nav id="toc-list" aria-labelledby="toc-title"></nav></aside>
 
     <main class="content">
       <div class="page-head">
@@ -53,7 +53,7 @@
       <p>The most heavily tested comparison in the domain. Both are Microsoft Entra identities that non-human workloads use to authenticate to Azure.</p>
       <div class="table-wrap">
         <table class="tbl t-red">
-          <thead><tr><th></th><th>Service principal</th><th>Managed identity</th></tr></thead>
+          <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Service principal</th><th>Managed identity</th></tr></thead>
           <tbody>
             <tr><td>What it is</td><td>An app identity in Entra ID (the local instance of an app registration)</td><td>An Azure-managed service principal you never see the credentials for</td></tr>
             <tr><td>Credentials</td><td>Client secret or certificate — <strong>you</strong> store and rotate them</td><td><strong>None to manage</strong> — Azure rotates automatically</td></tr>
@@ -65,7 +65,7 @@
       </div>
       <div class="table-wrap">
         <table class="tbl t-red">
-          <thead><tr><th></th><th>System-assigned MI</th><th>User-assigned MI</th></tr></thead>
+          <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>System-assigned MI</th><th>User-assigned MI</th></tr></thead>
           <tbody>
             <tr><td>Lifecycle</td><td>Tied to one resource; deleted with it</td><td>Standalone resource; independent lifecycle</td></tr>
             <tr><td>Sharing</td><td>1:1 — one identity, one resource</td><td>Assignable to <strong>many</strong> resources</td></tr>
@@ -170,7 +170,7 @@
       </div>
       <div class="table-wrap">
         <table class="tbl">
-          <thead><tr><th></th><th>Standard</th><th>Premium</th></tr></thead>
+          <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Standard</th><th>Premium</th></tr></thead>
           <tbody>
             <tr><td>Secrets, certs, software-protected keys</td><td>✅</td><td>✅</td></tr>
             <tr><td><strong>HSM-backed keys</strong> (FIPS 140-2 Level 2)</td><td>❌</td><td>✅</td></tr>

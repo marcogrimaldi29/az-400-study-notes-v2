@@ -28,7 +28,7 @@
 <body data-page="source">
   <div class="layout" style="--accent:var(--d2)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><p class="toc-title" id="toc-title">On this page</p><nav id="toc-list" aria-labelledby="toc-title"></nav></aside>
 
     <main class="content">
       <div class="page-head">
@@ -246,7 +246,7 @@ git lfs migrate import --include="*.psd"   <span class="cm"># convert EXISTING h
       </div>
       <div class="table-wrap">
         <table class="tbl">
-          <thead><tr><th></th><th>Azure Repos</th><th>GitHub</th></tr></thead>
+          <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Azure Repos</th><th>GitHub</th></tr></thead>
           <tbody>
             <tr><td>LFS support</td><td>Supported; no extra charge for LFS storage beyond repo limits</td><td>Supported; free tier of 1 GB storage + 1 GB bandwidth/month, then paid data packs</td></tr>
             <tr><td>Authentication</td><td>Same as the repo (PAT / Entra)</td><td>Same as the repo (token / SSH)</td></tr>

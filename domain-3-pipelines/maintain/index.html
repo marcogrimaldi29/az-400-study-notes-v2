@@ -28,7 +28,7 @@
 <body data-page="maintain">
   <div class="layout" style="--accent:var(--d3)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><p class="toc-title" id="toc-title">On this page</p><nav id="toc-list" aria-labelledby="toc-title"></nav></aside>
 
     <main class="content">
       <div class="page-head">
@@ -172,7 +172,7 @@
       <h2 id="concurrency">Pipeline concurrency</h2>
       <div class="table-wrap">
         <table class="tbl t-orange">
-          <thead><tr><th></th><th>Azure Pipelines</th><th>GitHub Actions</th></tr></thead>
+          <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Azure Pipelines</th><th>GitHub Actions</th></tr></thead>
           <tbody>
             <tr><td>Unit of concurrency</td><td><strong>Parallel jobs</strong> purchased per org</td><td>Concurrent jobs per plan; <strong>concurrency groups</strong> in YAML</td></tr>
             <tr><td>Free tier (private)</td><td>1 hosted (limited minutes) or 1 self-hosted</td><td>Plan-dependent concurrent job limit</td></tr>
@@ -253,7 +253,7 @@ concurrency:
       <h2 id="migration">Migrating classic pipelines to YAML</h2>
       <div class="table-wrap">
         <table class="tbl t-orange">
-          <thead><tr><th></th><th>Classic (UI)</th><th>YAML</th></tr></thead>
+          <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Classic (UI)</th><th>YAML</th></tr></thead>
           <tbody>
             <tr><td>Definition</td><td>Clicked together in the portal</td><td>Code in the repo, versioned with the app</td></tr>
             <tr><td>Review / audit</td><td>Hard — no diff, no PR</td><td>Full PR review and history</td></tr>

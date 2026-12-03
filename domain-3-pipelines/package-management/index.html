@@ -28,7 +28,7 @@
 <body data-page="packages">
   <div class="layout" style="--accent:var(--d3)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><p class="toc-title" id="toc-title">On this page</p><nav id="toc-list" aria-labelledby="toc-title"></nav></aside>
 
     <main class="content">
       <div class="page-head">
@@ -121,7 +121,7 @@ steps:
       <h3 id="feed-scope">Feed scope: project vs organization</h3>
       <div class="table-wrap">
         <table class="tbl">
-          <thead><tr><th></th><th>Project-scoped feed</th><th>Organization-scoped feed</th></tr></thead>
+          <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Project-scoped feed</th><th>Organization-scoped feed</th></tr></thead>
           <tbody>
             <tr><td>Visible to</td><td>One project (inherits project permissions)</td><td>Every project in the organization</td></tr>
             <tr><td>Use for</td><td>Packages owned and consumed by a single team</td><td>Shared platform/common libraries across teams</td></tr>
