@@ -53,6 +53,7 @@ Domain 3 (over half the exam) is split into six sub-pages: **package management,
 - 🧭 Per-page table of contents with scroll tracking, plus a nested nav dropdown for Domain 3
 - 🌗 **Light / dark theme** (Microsoft/Azure-inspired styling, respects your OS preference)
 - 📱 Fully responsive, with a print-friendly layout
+- ♿ **Accessible by design**: skip link, visible focus, labelled landmarks and diagrams, and keyboard-scrollable tables and code — see the [accessibility statement](.github/ACCESSIBILITY.md)
 
 ### Privacy
 

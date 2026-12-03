@@ -28,7 +28,7 @@
 <body data-page="testing">
   <div class="layout" style="--accent:var(--d3)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><p class="toc-title" id="toc-title">On this page</p><nav id="toc-list" aria-labelledby="toc-title"></nav></aside>
 
     <main class="content">
       <div class="page-head">
@@ -361,7 +361,7 @@ jobs:
     summaryFileLocation: '$(Agent.TempDirectory)/**/coverage.cobertura.xml'
     <span class="cm"># v2 infers the format; v1 required codeCoverageTool: 'Cobertura'</span></code></pre>
       </div>
-      <h4>Enforcing a threshold</h4>
+      <h3 id="coverage-threshold">Enforcing a threshold</h3>
       <div class="compare">
         <div class="code-block" style="--accent:var(--d3)">
           <div class="code-head"><span class="ch-tag">bash</span> fail the build in the test runner</div>

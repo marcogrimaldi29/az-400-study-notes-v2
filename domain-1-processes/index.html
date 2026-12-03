@@ -28,7 +28,7 @@
 <body data-page="processes">
   <div class="layout" style="--accent:var(--d1)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><p class="toc-title" id="toc-title">On this page</p><nav id="toc-list" aria-labelledby="toc-title"></nav></aside>
 
     <main class="content">
       <div class="page-head">
@@ -299,7 +299,7 @@ flowchart LR
       <h3 id="wikis">Wikis and process diagrams</h3>
       <div class="table-wrap">
         <table class="tbl">
-          <thead><tr><th></th><th>Project wiki</th><th>Code wiki (publish as code)</th></tr></thead>
+          <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Project wiki</th><th>Code wiki (publish as code)</th></tr></thead>
           <tbody>
             <tr><td>Backing store</td><td>A dedicated Git repo created for you (hidden from Repos)</td><td>A folder in an <strong>existing</strong> repo you choose</td></tr>
             <tr><td>Editing</td><td>In the wiki UI, or by cloning the repo</td><td>Normal code workflow — branch, PR, review</td></tr>
@@ -441,7 +441,7 @@ git log $(git describe --tags --abbrev=0)..HEAD --pretty=format:"- %s (%h)"
       <p>A webhook is an <strong>outbound HTTP POST</strong> that the platform sends to your endpoint when an event occurs — push-based, so no polling.</p>
       <div class="table-wrap">
         <table class="tbl">
-          <thead><tr><th></th><th>GitHub webhooks</th><th>Azure DevOps service hooks</th></tr></thead>
+          <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>GitHub webhooks</th><th>Azure DevOps service hooks</th></tr></thead>
           <tbody>
             <tr><td>Configured at</td><td>Repository, organization or GitHub App level</td><td><strong>Project Settings → Service hooks</strong></td></tr>
             <tr><td>Common events</td><td><code>push</code>, <code>pull_request</code>, <code>issues</code>, <code>workflow_run</code>, <code>release</code>, <code>check_run</code></td><td>Build completed, release created/completed, PR created/updated, work item created/updated, code pushed</td></tr>

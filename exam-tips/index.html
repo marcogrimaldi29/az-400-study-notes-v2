@@ -28,7 +28,7 @@
 <body data-page="tips">
   <div class="layout" style="--accent:var(--ms-amber)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><p class="toc-title" id="toc-title">On this page</p><nav id="toc-list" aria-labelledby="toc-title"></nav></aside>
 
     <main class="content">
       <div class="page-head" style="--accent:#b8860b">
@@ -120,35 +120,35 @@
       <h2 id="precedence">Precedence &amp; conflict-resolution rules</h2>
       <div class="card-grid">
         <div class="card">
-          <h4 style="margin-top:0">Azure DevOps permissions</h4>
+          <h3 class="card-title">Azure DevOps permissions</h3>
           <p><strong>Deny beats Allow</strong> across group memberships (except Project Collection Administrators). Permissions inherit project → repo → branch.</p>
         </div>
         <div class="card">
-          <h4 style="margin-top:0">GitHub permissions</h4>
+          <h3 class="card-title">GitHub permissions</h3>
           <p><strong>Highest permission wins</strong> when a user gets access from multiple teams/sources — the opposite of Azure DevOps.</p>
         </div>
         <div class="card">
-          <h4 style="margin-top:0">ARM deployment mode</h4>
+          <h3 class="card-title">ARM deployment mode</h3>
           <p><strong>Incremental</strong> (default) never deletes. <strong>Complete</strong> deletes anything in the RG not in the template.</p>
         </div>
         <div class="card">
-          <h4 style="margin-top:0">SemVer bump from commits</h4>
+          <h3 class="card-title">SemVer bump from commits</h3>
           <p><code>fix:</code> → patch · <code>feat:</code> → minor · <code>!</code> / <code>BREAKING CHANGE:</code> → major.</p>
         </div>
         <div class="card">
-          <h4 style="margin-top:0">Stage vs job ordering</h4>
+          <h3 class="card-title">Stage vs job ordering</h3>
           <p>Azure Pipelines: <strong>stages sequential</strong>, <strong>jobs parallel</strong> by default. GitHub: <strong>all jobs parallel</strong> unless <code>needs</code>.</p>
         </div>
         <div class="card">
-          <h4 style="margin-top:0">cancel-in-progress</h4>
+          <h3 class="card-title">cancel-in-progress</h3>
           <p><code>true</code> for PR/CI (save minutes). <code>false</code> for production deploys (never abort mid-deploy).</p>
         </div>
         <div class="card">
-          <h4 style="margin-top:0">Release-branch fixes</h4>
+          <h3 class="card-title">Release-branch fixes</h3>
           <p>Always <strong>merge/cherry-pick the fix forward</strong> to <code>main</code> or it regresses in the next release.</p>
         </div>
         <div class="card">
-          <h4 style="margin-top:0">Classic release gates</h4>
+          <h3 class="card-title">Classic release gates</h3>
           <p>All gates must pass in the <strong>same</strong> sampling window; they re-evaluate until then or timeout.</p>
         </div>
       </div>
